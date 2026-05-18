@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Bloqueos Administrativos - RIS Hospital</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* Estilos adicionales para la lógica de Arco en C */
+        #contenedor-areas-multiples {
+            display: none; /* Oculto por defecto */
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+        .checkbox-item input {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body style="background-color: #f3f4f6; padding: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+
+    <div style="max-width: 1000px; margin: 0 auto;">
+        
+        <div style="margin-bottom: 25px;">
+            <h1 style="color: #111827; font-size: 1.5rem; margin-bottom: 5px;">Gestión de Bloqueos</h1>
+            <p style="color: #6b7280; font-size: 0.9rem;">Administra la disponibilidad de equipos y áreas de imagenología.</p>
+        </div>
+
+        <div class="card-bloqueos">
+            <h2>Registrar Nuevo Bloqueo</h2>
+            
+            <form id="form-bloqueos">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    
+                    <div>
+                        <div class="form-group">
+                            <label for="tipo">Tipo de Bloqueo</label>
+                            <select id="tipo" name="tipo" class="form-input" required>
+                                <option value="Normal">Bloqueo Normal (Un área)</option>
+                                <option value="Arco en C">Arco en C en Quirófano (Múltiples áreas)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="grupo-area-simple">
+                            <label for="area">Área / Modalidad</label>
+                            <select id="area" name="area" class="form-input">
+                                <option value="">Seleccione una...</option>
+                                <option value="TAC">TAC (Tomografía)</option>
+                                <option value="Rayos X">Rayos X</option>
+                                <option value="Ecografía">Ecografía</option>
+                                <option value="Mamografía">Mamografía</option>
+                                <option value="Resonancia">Resonancia</option>
+                            </select>
+                        </div>
+
+                        <div id="contenedor-areas-multiples">
+                            <label style="font-size: 0.875rem; font-weight: 500; color: #374151;">Seleccione Áreas a Bloquear:</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="areas_multi[]" value="TAC"> TAC</label>
+                                <label class="checkbox-item"><input type="checkbox" name="areas_multi[]" value="Rayos X"> Rayos X</label>
+                                <label class="checkbox-item"><input type="checkbox" name="areas_multi[]" value="Ecografía"> Ecografía</label>
+                                <label class="checkbox-item"><input type="checkbox" name="areas_multi[]" value="Mamografía"> Mamografía</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 15px;">
+                            <label for="equipo">Equipo Específico</label>
+                            <input type="text" id="equipo" name="equipo" class="form-input" placeholder="Ej: Arco en C #2, Mamógrafo Siemens..." required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="form-group">
+                            <label for="fecha">Fecha del Bloqueo</label>
+                            <input type="date" id="fecha" name="fecha" class="form-input" required>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="form-group">
+                                <label for="hora_inicio">Hora Inicio</label>
+                                <input type="time" id="hora_inicio" name="hora_inicio" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="hora_fin">Hora Fin</label>
+                                <input type="time" id="hora_fin" name="hora_fin" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motivo">Motivo / Observaciones</label>
+                            <textarea id="motivo" name="motivo" class="form-input" rows="3" placeholder="Indique la razón del bloqueo..." required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 10px;">
+                    <button type="submit" class="btn-primary">Registrar Bloqueo Administrativo</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-bloqueos">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2 style="border: none; margin: 0; padding: 0;">Bloqueos Activos y Disponibilidad</h2>
+                <button onclick="listarBloqueos()" style="background: none; border: 1px solid #d1d5db; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; color: #6b7280;">Actualizar Tabla</button>
+            </div>
+            
+            <div class="table-container">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Área</th>
+                            <th>Equipo</th>
+                            <th>Fecha</th>
+                            <th>Horario</th>
+                            <th>Motivo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-bloqueos">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="../js/bloqueos.js"></script>
+</body>
+</html>
