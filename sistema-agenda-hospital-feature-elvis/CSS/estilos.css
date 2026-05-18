@@ -1,0 +1,53 @@
+/* ============================
+   ESTILOS GENERALES - HUCA
+============================ */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f7f6;
+    color: #333333; /* Un texto ligeramente más suave que el negro puro para cansar menos la vista */
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s ease, border-color 0.2s ease; /* Hace que el hover de los botones sea suave en todo el sistema */
+}
+
+input,
+select,
+textarea,
+button {
+    box-sizing: border-box;
+}
+
+/* Unificamos el contorno al hacer clic en cualquier input del sistema */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #BA1C21;
+}
+
+/* Alertas y Mensajes del sistema */
+.mensaje {
+    font-size: 14px;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    display: inline-block; /* Para que no ocupe todo el ancho si no es necesario */
+    font-weight: bold;
+}
+
+.mensaje.error {
+    color: #BA1C21; /* Rojo oficial HUCA */
+    background-color: #fcf8f8;
+    border: 1px solid #fadbdc;
+}
+
+.mensaje.correcto {
+    color: #1e8449; /* Un verde clínico oscuro y profesional */
+    background-color: #eafaf1;
+    border: 1px solid #d4efdf;
+}

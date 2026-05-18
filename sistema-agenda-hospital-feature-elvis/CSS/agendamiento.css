@@ -1,0 +1,729 @@
+/* ============================
+   AGENDAMIENTO RÁPIDO - HUCA
+============================ */
+
+.agendamiento-body {
+    min-height: 100vh;
+    background-color: #f4f7f6;
+}
+
+/* Encabezado principal - Rojo Oficial HUCA */
+.modulo-header {
+    background-color: #BA1C21; 
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modulo-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modulo-header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #fdf2f2;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.agendamiento-rapido-container {
+    padding: 30px 40px;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.panel-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Títulos de las tarjetas en Rojo HUCA */
+.panel-card h2 {
+    margin-top: 0;
+    color: #BA1C21; 
+}
+
+.texto-ayuda {
+    color: #666;
+    font-size: 14px;
+}
+
+.panel-formulario {
+    position: sticky;
+    top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #BA1C21; /* Foco en rojo institucional */
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.input-group input {
+    flex: 1;
+}
+
+.input-group button {
+    width: auto;
+    padding: 10px 14px;
+    border: none;
+    background-color: #BA1C21; 
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.input-group button:hover {
+    background-color: #901519; /* Rojo más oscuro al pasar el mouse */
+}
+
+/* Tarjetas de datos con acento rojo */
+.datos-paciente-card,
+.datos-estudio-card {
+    background-color: #fcf8f8;
+    border: 1px solid #fadbdc;
+    border-left: 5px solid #BA1C21; 
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.datos-paciente-card p,
+.datos-estudio-card p {
+    margin: 6px 0;
+    font-size: 14px;
+}
+
+.leyenda-horarios {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.leyenda {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+
+.leyenda.disponible {
+    background-color: #ffffff;
+    border: 1px solid #BA1C21;
+}
+
+.leyenda.ocupado {
+    background-color: #d6d6d6;
+    border: 1px solid #999;
+}
+
+.leyenda.seleccionado {
+    background-color: #BA1C21;
+    border: 1px solid #BA1C21;
+}
+
+/* 🚀 LA SOLUCIÓN LIMPIA PARA EL CONTENEDOR DE HORAS */
+.horarios-grid {
+    display: flex;
+    flex-wrap: wrap; /* Permite que los botones salten a la siguiente línea */
+    gap: 12px;
+    padding: 15px 0;
+    width: 100%;
+}
+
+/* 🚀 LA SOLUCIÓN LIMPIA PARA LOS BOTONES (CHIPS) */
+.btn-horario {
+    flex: 0 0 auto; /* Evita que se estiren como chicles */
+    width: 120px; /* Tamaño estricto */
+    padding: 12px 10px;
+    font-size: 16px;
+    border: 1px solid #BA1C21;
+    background-color: white;
+    color: #BA1C21;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-horario:hover:not(:disabled) {
+    background-color: #fdf2f2;
+}
+
+.btn-horario.seleccionado {
+    background-color: #BA1C21;
+    border-color: #BA1C21;
+    color: white;
+}
+
+.btn-horario.ocupado {
+    border-color: #999;
+    background-color: #d6d6d6;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-principal {
+    width: auto;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #BA1C21;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-principal:hover:not(:disabled) {
+    background-color: #901519;
+}
+
+/* NUEVO: Estilo para botones principales cuando están bloqueados por JavaScript */
+.btn-principal:disabled {
+    background-color: #cccccc !important;
+    color: #666666 !important;
+    cursor: not-allowed;
+}
+
+.btn-secundario {
+    width: auto;
+    padding: 10px 18px;
+    border: 1px solid #BA1C21;
+    border-radius: 6px;
+    background-color: white;
+    color: #BA1C21;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-secundario:hover {
+    background-color: #fdf2f2;
+}
+
+/* Botón salir en gris oscuro para no competir con el rojo del hospital */
+.btn-salir {
+    width: auto;
+    padding: 10px 18px;
+    background-color: #4A4A4A; 
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-salir:hover {
+    background-color: #333333;
+}
+
+.btn-tabla {
+    width: auto;
+    padding: 6px 10px;
+    border: 1px solid #BA1C21;
+    border-radius: 5px;
+    background-color: white;
+    color: #BA1C21;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-tabla:hover {
+    background-color: #fdf2f2;
+}
+
+/* CORRECCIÓN: Botón Modificar ya no tiene borde rojo */
+.btn-tabla-warning {
+    background-color: #ff9800; 
+    color: white;
+    border-color: #ff9800; 
+    margin-right: 5px; 
+}
+
+.btn-tabla-warning:hover {
+    background-color: #e68a00;
+    border-color: #e68a00;
+}
+
+.btn-tabla-danger {
+    border-color: #4A4A4A;
+    color: #4A4A4A;
+}
+
+.btn-tabla-danger:hover {
+    background-color: #eeeeee;
+}
+
+.btn-whatsapp {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.btn-whatsapp.disabled {
+    background-color: #b0b0b0;
+    pointer-events: none;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.tabla-citas {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabla-citas th,
+.tabla-citas td {
+    border: 1px solid #fadbdc;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Cabecera de la tabla en Rojo HUCA */
+.tabla-citas th {
+    background-color: #BA1C21; 
+    color: white;
+}
+
+.fila-cancelada {
+    background-color: #fcf8f8;
+    color: #4A4A4A;
+}
+
+/* 🔴 NUEVO: Fondo pastel para citas próximas a atenderse */
+.fila-alerta-amarilla {
+    background-color: #fffde7; /* Amarillo pastel muy suave que no cansa la vista */
+}
+
+/* Opcional: Le ponemos una rayita amarilla a la izquierda para que resalte elegante */
+.fila-alerta-amarilla td:first-child {
+    border-left: 4px solid #f1c40f;
+}
+
+.estado-cancelado {
+    color: #4A4A4A;
+    font-weight: bold;
+}
+
+.estado-agendado {
+    color: #BA1C21;
+    font-weight: bold;
+}
+
+.semaforo {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.semaforo.verde {
+    background-color: #2ecc71;
+}
+
+.semaforo.amarillo {
+    background-color: #f1c40f;
+    animation: parpadear 1s infinite;
+}
+
+.semaforo.rojo {
+    background-color: #e74c3c;
+}
+
+@keyframes parpadear {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+@media (max-width: 1000px) {
+    .agendamiento-rapido-container {
+        grid-template-columns: 1fr;
+    }
+    .panel-formulario {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .modulo-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .agendamiento-rapido-container {
+        padding: 20px;
+    }
+    .horarios-grid {
+        justify-content: center; /* En móviles los centramos para que se vea más ordenado */
+    }
+    .btn-principal,
+    .btn-secundario,
+    .btn-salir {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.panel-card,
+.panel-formulario {
+    overflow: visible;
+}
+
+.combo-estudio {
+    position: relative !important;
+    overflow: visible !important;
+}
+
+.combo-estudio label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.combo-estudio input[type="text"] {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-bottom: 6px !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+.combo-lista {
+    display: none;
+    position: static !important;
+    width: 100% !important;
+    max-height: 230px;
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    z-index: auto !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+.combo-opcion {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eef2f5;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+.combo-opcion:hover {
+    background-color: #fdf2f2;
+}
+
+.combo-opcion strong {
+    display: block;
+    color: #BA1C21; 
+}
+
+.combo-opcion span {
+    display: block;
+    color: #666;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.combo-sin-resultados {
+    padding: 10px;
+    color: #666;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+/* ============================
+   MODAL DE HORARIOS (POP-UP)
+============================ */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s ease;
+}
+
+.modal-overlay.activo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px; /* Ancho amplio sin deformar la vista */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    border-top: 5px solid #BA1C21;
+    transform: translateY(-20px);
+    transition: all 0.2s ease;
+}
+
+.modal-overlay.activo .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #BA1C21;
+}
+
+.btn-cerrar {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    line-height: 1;
+}
+
+.btn-cerrar:hover {
+    color: #BA1C21;
+}
+
+.modal-grid {
+    max-height: 75vh; 
+    overflow-y: auto;
+    padding-right: 5px;
+    margin-bottom: 15px;
+}
+
+/* Estilos para los botones de Paginación */
+.paginacion-container {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    margin-top: 15px;
+    gap: 15px;
+    padding: 10px 0;
+}
+
+.btn-paginacion {
+    padding: 8px 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #ddd;
+    color: #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-paginacion:hover:not(:disabled) {
+    background-color: #BA1C21; 
+    color: white;
+    border-color: #BA1C21;
+}
+
+.btn-paginacion:disabled {
+    color: #aaa;
+    cursor: not-allowed;
+    background-color: #f1f1f1;
+}
+
+.indicador-paginacion {
+    font-size: 0.95rem;
+    color: #666;
+    font-weight: 500;
+}
+
+/* --- Arreglo para que los botones de acción no se apilen --- */
+.acciones-celda {
+    white-space: nowrap; 
+    min-width: 160px; 
+    text-align: center;
+}
+
+.acciones-celda button {
+    display: inline-block; 
+    vertical-align: middle;
+    margin: 0 3px; 
+}
+
+/* --- Botones Rápidos de Filtro por Hora --- */
+.btn-filtro-hora {
+    padding: 5px 12px;
+    border: 1px solid #ccc;
+    background-color: #f8f9fa;
+    border-radius: 20px; 
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #555;
+    transition: all 0.2s;
+}
+
+.btn-filtro-hora:hover {
+    background-color: #e2e6ea;
+}
+
+.btn-filtro-hora.activo {
+    background-color: #BA1C21; 
+    color: white;
+    border-color: #BA1C21;
+}
+
+/* ============================
+   ESTILOS PARA EL LOGO DEL HEADER
+============================ */
+.header-brand {
+    display: flex;
+    align-items: center; 
+    gap: 20px; 
+}
+
+.header-logo {
+    height: 60px; 
+    width: auto; 
+    border-radius: 8px; 
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .header-brand {
+        flex-direction: column; 
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 15px; 
+    }
+    .header-logo {
+        height: 50px; 
+    }
+}
+
+/* ============================
+   MODAL DE DETALLES Y OBSERVACIONES
+============================ */
+.modal-detalle {
+    max-width: 550px; 
+}
+
+.detalle-grid-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    background-color: #fcf8f8;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #BA1C21;
+}
+
+.detalle-grid-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    resize: vertical; 
+    font-size: 14px;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #BA1C21;
+}
+
+/* ============================
+   ESTILO PARA ESTUDIO CLICKEABLE (ABRE MODAL)
+============================ */
+.estudio-clickable {
+    color: #0056b3; 
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.estudio-clickable:hover {
+    color: #BA1C21; 
+    text-decoration: underline;
+}

@@ -1,0 +1,260 @@
+/* ============================
+   MÓDULO DE ESTUDIOS - HUCA
+============================ */
+
+.estudios-body {
+    min-height: 100vh;
+    background-color: #f4f7f6;
+}
+
+/* Encabezado principal - Rojo Oficial HUCA */
+.modulo-header {
+    background-color: #BA1C21;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modulo-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.modulo-header p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #fdf2f2;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.estudios-container {
+    padding: 30px 40px;
+}
+
+.panel-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Títulos de las tarjetas en Rojo HUCA */
+.panel-card h2 {
+    margin-top: 0;
+    color: #BA1C21;
+}
+
+.texto-ayuda {
+    color: #666;
+    font-size: 14px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px;
+    border: 1px solid #cfd8dc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #BA1C21; /* Foco en rojo institucional */
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-principal {
+    width: auto;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #BA1C21; /* Botón en rojo HUCA */
+    color: white;
+    font-weight: bold;
+}
+
+.btn-principal:hover {
+    background-color: #901519;
+}
+
+.btn-secundario {
+    width: auto;
+    padding: 10px 18px;
+    border: 1px solid #BA1C21;
+    border-radius: 6px;
+    background-color: white;
+    color: #BA1C21;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-secundario:hover {
+    background-color: #fdf2f2;
+}
+
+/* Botón salir en gris oscuro para no competir con el rojo principal */
+.btn-salir {
+    width: auto;
+    padding: 10px 18px;
+    background-color: #4A4A4A;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn-salir:hover {
+    background-color: #333333;
+}
+
+.tabla-responsive {
+    overflow-x: auto;
+}
+
+.tabla-estudios {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.tabla-estudios th,
+.tabla-estudios td {
+    border: 1px solid #fadbdc;
+    padding: 10px;
+    text-align: left;
+    font-size: 14px;
+}
+
+/* Cabecera de tabla en rojo HUCA */
+.tabla-estudios th {
+    background-color: #BA1C21;
+    color: white;
+    border: 1px solid #BA1C21;
+}
+
+.estado-activo {
+    color: #1e8449;
+    font-weight: bold;
+}
+
+.estado-inactivo {
+    color: #BA1C21; /* Ajustado el inactivo al rojo institucional */
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .modulo-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .estudios-container {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-principal,
+    .btn-secundario,
+    .btn-salir {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.acciones-tabla {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-tabla {
+    width: auto;
+    padding: 6px 12px;
+    border: 1px solid #BA1C21;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #BA1C21;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-tabla:hover {
+    background-color: #fdf2f2;
+}
+
+.btn-success {
+    border-color: #1e8449;
+    color: #1e8449;
+}
+
+.btn-success:hover {
+    background-color: #eafaf1;
+}
+
+.btn-warning {
+    border-color: #b7950b;
+    color: #9a7d0a;
+}
+
+.btn-warning:hover {
+    background-color: #fff9e6;
+}
+
+/* El danger se mantiene en rojo para acciones destructivas */
+.btn-danger {
+    border-color: #BA1C21;
+    color: #BA1C21;
+}
+
+.btn-danger:hover {
+    background-color: #fcf8f8;
+}
