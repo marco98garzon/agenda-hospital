@@ -463,11 +463,8 @@ function abrirModalSiEstaListo() {
         const idEdicion = document.getElementById("citaReprogramarId").value;
         document.getElementById("tituloModalHorarios").textContent = idEdicion ? "Confirmar Modificación" : "Confirmar Nueva Cita";
 
-        // 🔴 OCULTAR EL CARRITO SI ESTAMOS MODIFICANDO
         const cajaExtra = document.getElementById("cajaEstudiosExtra");
-        if(cajaExtra) {
-            cajaExtra.style.display = idEdicion ? "none" : "block";
-        }
+        if(cajaExtra) cajaExtra.style.display = "block";
 
         document.getElementById("modalHorarios").classList.add("activo");
         
@@ -793,9 +790,8 @@ function prepararModificacion(cita) {
     document.getElementById("observacionesNuevaCita").value = cita.observaciones === "undefined" ? "" : (cita.observaciones || "");
     document.getElementById("btnCancelarReprogramacion").style.display = "block";
 
-    // Ocultar carrito al editar
-    const cajaExtra = document.getElementById("cajaEstudiosExtra");
-    if(cajaExtra) cajaExtra.style.display = "none";
+    carritoEstudiosExtra = [];
+    renderizarCarritoExtra();
 
     const msj = document.getElementById("mensajePacienteCita");
     msj.innerHTML = `⚠️ <b>MODIFICANDO CITA:</b> Corrija errores o cambie la hora.`;
@@ -856,18 +852,37 @@ async function guardarOCambiarCita() {
         };
 
         if (id) {
-            // Edición normal
+            // Modificar cita principal
             datosCita.id = id;
             datosCita.estudio_id = parseInt(idEstudioFinal);
             datosCita.hora_inicio = horasSeleccionadas[0];
-            const res = await fetch("../api/citas_modificar.php", { 
-                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datosCita) 
+            const res = await fetch("../api/citas_modificar.php", {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datosCita)
             });
             const res_json = await res.json();
-            if (res_json.success) { 
-                alert("✅ ¡Cita Modificada Exitosamente!"); 
-                cancelarModoReprogramacion(); cargarCitasDelDia(true); 
-            } else { alert("❌ Error: " + res_json.mensaje); }
+            if (!res_json.success) {
+                alert("❌ Error: " + res_json.mensaje);
+            } else {
+                // Crear citas adicionales del carrito (misma hora, mismos datos del paciente)
+                let erroresExtra = 0;
+                for (const est of carritoEstudiosExtra) {
+                    const datosExtra = { ...datosCita };
+                    delete datosExtra.id;
+                    datosExtra.estudio_id = parseInt(est.id);
+                    datosExtra.es_nuevo = false;
+                    const resExtra = await fetch("../api/citas_crear.php", {
+                        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datosExtra)
+                    });
+                    const jsonExtra = await resExtra.json();
+                    if (!jsonExtra.success) erroresExtra++;
+                }
+                if (erroresExtra === 0) {
+                    alert("✅ ¡Cita Modificada Exitosamente!");
+                } else {
+                    alert(`✅ Cita modificada, pero ${erroresExtra} estudio(s) extra no pudieron agendarse.`);
+                }
+                cancelarModoReprogramacion(); cargarCitasDelDia(true);
+            }
         } else {
             // 🔴 BUCLE MÚLTIPLE (Estudio Principal + Carrito)
             const todosLosEstudios = [{ id: idEstudioFinal }, ...carritoEstudiosExtra];
