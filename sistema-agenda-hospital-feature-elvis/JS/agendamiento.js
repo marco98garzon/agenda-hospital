@@ -1073,16 +1073,24 @@ function configurarEventosModalDetalles() {
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ id: idCita, observaciones: nuevasObs })
                 });
-                const data = await res.json(); 
-                
+                const text = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(text);
+                } catch (parseErr) {
+                    console.error("Respuesta no válida del servidor:", text);
+                    alert("❌ Error al guardar las observaciones.");
+                    return;
+                }
+
                 if(data.success) {
                     alert("✅ Observaciones guardadas correctamente.");
                     document.getElementById("modalDetalleCita").classList.remove("activo");
-                    cargarCitasDelDia(false); 
+                    cargarCitasDelDia(false);
                 } else {
                     alert("❌ Error: " + data.mensaje);
                 }
-                
+
             } catch (e) {
                 console.error(e);
                 alert("❌ Error al guardar las observaciones.");
