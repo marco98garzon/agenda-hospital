@@ -21,23 +21,17 @@ try {
     $observaciones = isset($input['observaciones']) ? trim($input['observaciones']) : '';
 
     // 4. Preparar la consulta SQL de actualización
-    // OJO: Asegúrate de que en tu tabla 'citas' exista una columna llamada 'observaciones'
     $query = "UPDATE citas SET observaciones = ? WHERE id = ?";
-    $stmt = $conn->prepare($query);
-    
-    // 's' para string (observaciones), 'i' para integer (id)
-    $stmt->bind_param("si", $observaciones, $idCita);
+    $stmt = $conexion->prepare($query);
+    $stmt->bindParam(1, $observaciones, PDO::PARAM_STR);
+    $stmt->bindParam(2, $idCita, PDO::PARAM_INT);
 
     // 5. Ejecutar y responder
     if ($stmt->execute()) {
         echo json_encode(["success" => true, "mensaje" => "Observaciones guardadas correctamente."]);
     } else {
-        echo json_encode(["success" => false, "mensaje" => "Error al actualizar la base de datos: " . $stmt->error]);
+        echo json_encode(["success" => false, "mensaje" => "Error al actualizar la base de datos."]);
     }
-
-    // Cerrar conexiones
-    $stmt->close();
-    $conn->close();
 
 } catch (Exception $e) {
     // En caso de que el servidor o la base de datos fallen
