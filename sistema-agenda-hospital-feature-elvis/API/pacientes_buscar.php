@@ -1,7 +1,9 @@
 <?php
-// api/pacientes_buscar.php
-header('Content-Type: application/json');
-require_once 'conexion.php'; // Asegúrate de que este archivo conecte a tu BD
+ob_start();
+error_reporting(0);
+header('Content-Type: application/json; charset=utf-8');
+require_once 'conexion.php';
+ob_clean();
 
 $termino = isset($_GET['termino']) ? trim($_GET['termino']) : '';
 

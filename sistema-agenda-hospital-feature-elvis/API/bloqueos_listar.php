@@ -1,28 +1,15 @@
 <?php
+ob_start();
+error_reporting(0);
 session_start();
-header('Content-Type: application/json');
-
+header('Content-Type: application/json; charset=utf-8');
 require_once 'conexion.php';
+ob_clean();
 
 try {
-    $conn = new mysqli($host, $usuario, $contrasena, $base_datos, $puerto);
-    if ($conn->connect_error) {
-        throw new Exception("Error de conexión");
-    }
-
-    $sql = "SELECT id, area, equipo, fecha, hora_inicio, hora_fin, tipo, motivo FROM bloqueos ORDER BY fecha DESC, hora_inicio DESC";
-    $result = $conn->query($sql);
-
-    $bloqueos = [];
-    if ($result->num_rows > 0) {
-        while($row = $result->fetch_assoc()) {
-            $bloqueos[] = $row;
-        }
-    }
-
+    $stmt = $conexion->query("SELECT id, area, equipo, fecha, hora_inicio, hora_fin, tipo, motivo FROM bloqueos ORDER BY fecha DESC, hora_inicio DESC");
+    $bloqueos = $stmt->fetchAll(PDO::FETCH_ASSOC);
     echo json_encode($bloqueos);
-    $conn->close();
-
 } catch (Exception $e) {
     echo json_encode([]);
 }
