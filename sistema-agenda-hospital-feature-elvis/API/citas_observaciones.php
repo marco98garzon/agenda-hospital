@@ -1,9 +1,12 @@
 <?php
+ob_start();
+error_reporting(0);
 // Configurar cabeceras para aceptar y devolver JSON con tildes y caracteres especiales
 header('Content-Type: application/json; charset=utf-8');
 
 // Incluir tu archivo de conexión a la base de datos
 require_once 'conexion.php';
+ob_clean();
 
 try {
     // 1. Recibir los datos enviados por el JavaScript (fetch)
