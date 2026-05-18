@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamiento Rápido - HUCA</title>
+    
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/agendamiento.css">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body class="agendamiento-body">
+
+    <header class="modulo-header">
+        <div>
+            <h1>Agendamiento Rápido</h1>
+            <p>Sistema de Información Radiológica (RIS) - HUCA</p>
+        </div>
+        <button type="button" id="btnLogout" class="btn-cerrar-sesion">Cerrar Sesión</button>
+    </header>
+
+    <div class="contenedor-principal" style="display: grid; grid-template-columns: 350px 1fr; gap: 20px; padding: 20px; max-width: 1400px; margin: 0 auto;">
+
+        <aside class="panel-izquierdo" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <form id="formAgendamientoRapido">
+                <input type="hidden" id="citaReprogramarId">
+
+                <div class="form-section">
+                    <h3 style="border-bottom: 2px solid #BA1C21; padding-bottom: 5px; color: #BA1C21;">1. Datos del Paciente</h3>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label for="identificacionPaciente">Cédula / Pasaporte</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="text" id="identificacionPaciente" placeholder="Ej. 0102030405" autocomplete="off" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                            <button type="button" id="btnBuscarPaciente" class="btn-secundario" style="padding: 10px;">🔍</button>
+                            <button type="button" id="btnSinCedula" class="btn-secundario btn-nn" style="padding: 10px; background-color: #ff9800; color: white; border: none; border-radius: 4px;" title="Paciente N/N">N/N</button>
+                        </div>
+                        <div id="comboListaPacientes" class="combo-lista" style="display: none; position: absolute; top: 65px; left: 0; width: 100%; background: white; border: 1px solid #ccc; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nombrePaciente">Apellidos y Nombres</label>
+                        <input type="text" id="nombrePaciente" disabled style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefonoPaciente">Teléfono (WhatsApp)</label>
+                        <input type="text" id="telefonoPaciente" disabled placeholder="Opcional" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                    </div>
+                </div>
+
+                <div class="form-section" style="margin-top: 20px;">
+                    <h3 style="border-bottom: 2px solid #BA1C21; padding-bottom: 5px; color: #BA1C21;">2. Modalidad y Estudio</h3>
+                    
+                    <div class="form-group" style="position: relative;">
+                        <label for="buscadorEstudio">Buscar Estudio</label>
+                        <input type="text" id="buscadorEstudio" placeholder="Escriba modalidad o estudio..." autocomplete="off" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+                        <input type="hidden" id="estudio">
+                        <div id="comboListaEstudios" class="combo-lista" style="display: none; position: absolute; top: 65px; left: 0; width: 100%; background: white; border: 1px solid #ccc; z-index: 1000; max-height: 200px; overflow-y: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="margin-top: 20px;">
+                    <h3 style="border-bottom: 2px solid #BA1C21; padding-bottom: 5px; color: #BA1C21;">3. Fecha de Cita</h3>
+                    
+                    <div class="form-group">
+                        <input type="text" id="fechaCita" placeholder="Seleccione fecha..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; cursor: pointer;">
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <p id="mensajePacienteCita" style="font-size: 0.9rem; margin-bottom: 15px; font-weight: bold;"></p>
+                    
+                    <button type="button" id="btnAbrirModalHorarios" class="btn-principal" disabled style="width: 100%; padding: 15px; font-size: 1.1rem; font-weight: bold; background-color: #4A4A4A; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                        COMPLETA DATOS PARA VER HORARIOS
+                    </button>
+                    
+                    <button type="button" id="btnCancelarReprogramacion" class="btn-secundario" style="display: none; width: 100%; margin-top: 10px; padding: 10px; background-color: #e0e0e0; border: none; border-radius: 4px; cursor: pointer;">
+                        Cancelar Modificación
+                    </button>
+                </div>
+            </form>
+        </aside>
+
+        <main class="panel-derecho" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+            <div class="agenda-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
+                <div>
+                    <h2 style="display: flex; align-items: center; gap: 8px; margin: 0; color: #333;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #BA1C21;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        Citas agendadas
+                    </h2>
+                    <p class="texto-ayuda" style="margin: 5px 0 0; color: #666; font-size: 0.9rem;">Listado de citas de la fecha seleccionada en el formulario.</p>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <div id="contenedorFiltroHoras" style="display: flex; gap: 5px; flex-wrap: wrap;"></div>
+                    
+                    <button type="button" id="btnRecargarAgenda" class="btn-secundario" style="height: 35px; padding: 0 15px; background: #eee; border: 1px solid #ccc; border-radius: 4px; cursor: pointer;">
+                        Recargar
+                    </button>
+                </div>
+            </div>
+
+            <div class="tabla-responsive" style="overflow-x: auto;">
+                <table class="tabla-citas" style="width: 100%; border-collapse: collapse; min-width: 900px;">
+                    <thead>
+                        <tr style="background-color: #f8f9fa; border-bottom: 2px solid #dee2e6;">
+                            <th style="padding: 12px; text-align: left;">Fecha y Hora</th>
+                            <th style="padding: 12px; text-align: left;">Paciente</th>
+                            <th style="padding: 12px; text-align: left;">Área</th>
+                            <th style="padding: 12px; text-align: left;">Observaciones</th>
+                            <th style="padding: 12px; text-align: left;">Teléfono</th>
+                            <th style="padding: 12px; text-align: left;">Estado</th>
+                            <th style="padding: 12px; text-align: center;">Alerta</th>
+                            <th style="padding: 12px; text-align: center;">WhatsApp</th>
+                            <th style="padding: 12px; text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaCitas">
+                        <tr><td colspan="9" style="text-align: center; padding: 20px;">Cargando citas...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="paginacionCitas" class="paginacion-contenedor" style="margin-top: 15px; display: flex; justify-content: center; gap: 10px; align-items: center;"></div>
+        </main>
+    </div>
+
+    <div id="modalHorarios" class="modal-overlay">
+        <div class="modal-content" style="width: 95%; max-width: 800px; padding: 25px; border-radius: 8px;">
+            <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                <h2 id="tituloModalHorarios" style="margin: 0; color: #BA1C21;">Confirmar Nueva Cita</h2>
+                <button type="button" id="btnCerrarModal" class="btn-cerrar" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div style="background-color: #f9f9f9; padding: 15px; border-radius: 6px; border: 1px solid #e0e0e0; margin-bottom: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <label style="font-size: 0.8rem; color: #666; font-weight: bold;">Paciente:</label>
+                        <input type="text" id="resumenPaciente" readonly style="width: 100%; border: none; background: transparent; font-weight: bold; color: #333; outline: none;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: #666; font-weight: bold;">Teléfono:</label>
+                        <input type="text" id="resumenTelefono" readonly style="width: 100%; border: none; background: transparent; font-weight: bold; color: #333; outline: none;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: #666; font-weight: bold;">Estudio Principal:</label>
+                        <input type="text" id="resumenEstudio" readonly style="width: 100%; border: none; background: transparent; font-weight: bold; color: #BA1C21; outline: none;">
+                    </div>
+                    <div>
+                        <label style="font-size: 0.8rem; color: #666; font-weight: bold;">Fecha Elegida:</label>
+                        <input type="text" id="resumenFecha" readonly style="width: 100%; border: none; background: transparent; font-weight: bold; color: #333; outline: none;">
+                    </div>
+                </div>
+
+                <div id="cajaEstudiosExtra" class="form-group" style="margin-bottom: 20px; background: #f4f7f6; padding: 15px; border-radius: 6px; border: 1px dashed #ccc;">
+                    <label style="font-weight: bold; color: #333; margin-bottom: 5px; display: block;">Añadir más modalidades (Opcional)</label>
+                    <div style="display: flex; gap: 10px; position: relative;">
+                        <input type="text" id="buscadorEstudioExtra" placeholder="Ej. Ecografía de Abdomen..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit;" autocomplete="off">
+                        <button type="button" id="btnAgregarEstudioExtra" class="btn-secundario" style="padding: 10px 15px; font-weight: bold; background-color: #2e7d32; color: white; border: none; border-radius: 4px; cursor: pointer;">AÑADIR A LA LISTA</button>
+                        
+                        <div id="comboListaEstudiosExtra" class="combo-lista" style="display: none; position: absolute; top: 40px; left: 0; width: calc(100% - 150px); background: white; border: 1px solid #ccc; z-index: 1000; max-height: 150px; overflow-y: auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1);"></div>
+                    </div>
+                    
+                    <ul id="listaEstudiosAgregados" style="list-style: none; padding: 0; margin-top: 10px; font-size: 0.9rem;">
+                        </ul>
+                </div>
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label for="observacionesNuevaCita" style="font-weight: bold; display: block; margin-bottom: 5px;">Observaciones Médicas</label>
+                    <textarea id="observacionesNuevaCita" rows="2" placeholder="Escriba notas adicionales aquí..." style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical; font-family: inherit;"></textarea>
+                </div>
+
+                <div class="leyenda-horarios" style="display: flex; gap: 15px; margin-bottom: 15px; justify-content: center;">
+                    <span style="display: flex; align-items: center; gap: 5px;"><span style="display: inline-block; width: 15px; height: 15px; background-color: white; border: 1px solid #BA1C21; border-radius: 3px;"></span> Disponible</span>
+                    <span style="display: flex; align-items: center; gap: 5px;"><span style="display: inline-block; width: 15px; height: 15px; background-color: #BA1C21; border: 1px solid #BA1C21; border-radius: 3px;"></span> Seleccionado</span>
+                    <span style="display: flex; align-items: center; gap: 5px;"><span style="display: inline-block; width: 15px; height: 15px; background-color: #e0e0e0; border: 1px solid #ccc; border-radius: 3px;"></span> Ocupado / Pasado</span>
+                </div>
+
+                <div id="contenedorHorarios" class="horarios-grid">
+                    </div>
+                
+                <div style="margin-top: 25px; text-align: right;">
+                    <button type="button" id="btnRegistrarCita" class="btn-principal" disabled style="padding: 12px 25px; font-size: 1.1rem; font-weight: bold; border-radius: 6px; cursor: pointer;">
+                        GUARDAR Y AGENDAR
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalDetalleCita" class="modal-overlay">
+        <div class="modal-content modal-detalle" style="width: 90%; max-width: 500px; padding: 25px; border-radius: 8px;">
+            <div class="modal-header" style="margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="display: flex; align-items: center; gap: 8px; margin: 0; color: #BA1C21;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    Gestión de Cita
+                </h3>
+                <button type="button" id="btnCerrarDetalle" class="btn-cerrar" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div class="detalle-grid-info" style="background-color: #fcf8f8; padding: 15px; border-radius: 8px; border-left: 4px solid #BA1C21; margin-bottom: 20px;">
+                <p style="margin: 5px 0;"><strong>Paciente:</strong> <span id="detPaciente" style="font-size: 1.1rem; color: #333;"></span></p>
+                <p style="margin: 5px 0;"><strong>Fecha y Hora:</strong> <span id="detFechaHora"></span></p>
+                <p style="margin: 5px 0;"><strong>Estudio:</strong> <span id="detEstudio"></span></p>
+                <p style="margin: 5px 0;"><strong>Teléfono:</strong> <span id="detTelefono"></span></p>
+                <p style="margin: 5px 0;"><strong>Estado:</strong> <span id="detEstado" style="font-weight: bold;"></span></p>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="detObservaciones" style="font-weight: bold; color: #555; display: block; margin-bottom: 5px;">Observaciones Médicas</label>
+                <textarea id="detObservaciones" rows="4" placeholder="Escriba aquí..." style="width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; resize: vertical;"></textarea>
+            </div>
+            
+            <input type="hidden" id="detCitaId">
+            <input type="hidden" id="detObjetoCitaCompleto"> 
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px;">
+                <button type="button" id="btnEditarDesdeModal" class="btn-secundario" style="padding: 12px; font-weight: bold; background-color: #ff9800; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                    EDITAR CITA
+                </button>
+                <button type="button" id="btnGuardarObservacion" class="btn-principal" style="padding: 12px; font-weight: bold; border-radius: 6px; cursor: pointer;">
+                    GUARDAR NOTA
+                </button>
+            </div>
+            
+            <button type="button" id="btnCancelarDesdeModal" style="width: 100%; padding: 10px; margin-top: 15px; background-color: #ffebee; color: #d32f2f; border: 1px solid #ffcdd2; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                CANCELAR ESTA CITA
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>
+    <script src="../js/agendamiento.js"></script>
+</body>
+</html>
